@@ -87,7 +87,7 @@ geom_star_point <- function(mapping = NULL, data = NULL, stat = "identity",
 
 # Load the unified dataset containing evolutionary metrics and p-values (final_table.xlsx).
 
-df_raw <- read_excel("../../../../../../Data/Figure_generation/final_table.xlsx", na = c("", "NA", "N/A", "#N/A", "NaN"))
+df_raw <- read_excel("../../../Data/Figure_3/Figure_generation/final_table.xlsx", na = c("", "NA", "N/A", "#N/A", "NaN"))
 
 df_clean <- df_raw %>%
   filter(!is.na(GeneName)) %>%
@@ -488,6 +488,6 @@ p_combined <- (p_a_wrapped + p_b) +
   )
 
 # Vector PDF using Cairo device 
-ggsave("Figure_3_All_both.pdf", plot = p_combined, width = 140, height = 80, units = "mm", device = cairo_pdf)
+ggsave("../../../Figures/Figure_3/Figure_3.pdf", plot = p_combined, width = 140, height = 80, units = "mm", device = cairo_pdf)
 # High-res raster PNG using ragg device 
-ggsave("Figure_3_All_both.png", plot = p_combined, width = 140, height = 80, units = "mm", dpi = 600, device = agg_png)
+ggsave("../../../Figures/Figure_3/Figure_3.png", plot = p_combined, width = 140, height = 80, units = "mm", dpi = 600, device = agg_png)
