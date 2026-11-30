@@ -32,7 +32,7 @@ base_gene_order <- c(
   "BUB1", "TRAPPC14", "SNRPE"
 )
 
-poly_path <- "../../../Figure4/Data/polymorphic_positions.xlsx"
+poly_path <- "../../../Data/Figure_4/polymorphic_positions.xlsx"
 df_poly <- read_excel(poly_path, na = c("", "NA", "N/A", "-")) %>%
   filter(!is.na(Gene)) %>%
   rename(
@@ -64,7 +64,7 @@ df_poly <- df_poly %>%
 # STEP 3. LOAD EMPIRICAL P-VALUES FROM FINAL_TABLE.XLSX AND MAP ASTERISKS
 # ------------------------------------------------------------------------------
 
-table_path <- "../../../Figure3/Data/Figure_generation/final_table.xlsx"
+table_path <- "../../../Data/Figure_3/Figure_generation/final_table.xlsx"
 df_pvals <- read_excel(table_path) %>%
   filter(!is.na(GeneName)) %>%
   mutate(
@@ -91,7 +91,7 @@ gene_labels <- setNames(
 # STEP 4. COMPUTE BRAIN TRAITS, TOTALS AND CAAS DENSITY DIRECTLY FROM RAW DATA
 # ------------------------------------------------------------------------------
 
-excel_path <- "../../Data/Caas_MCPHgenes.xlsx"
+excel_path <- "../../../Data/Figure_4/Caas_MCPHgenes.xlsx"
 sheets <- excel_sheets(excel_path)
 
 brain_traits_full <- c(
@@ -392,5 +392,5 @@ combined_figure <- p_a / p_b / p_c / p_d / p_e +
 
 print(combined_figure)
 
-ggsave("Figure_4_5_combined_gradient.pdf", plot = combined_figure, width = 180, height = 172, units = "mm", device = cairo_pdf)
-ggsave("Figure_4_5_combined_gradient.png", plot = combined_figure, width = 180, height = 172, units = "mm", dpi = 600, device = agg_png)
+ggsave("../../../Figures/Figure_4/Figure_4.pdf", plot = combined_figure, width = 180, height = 172, units = "mm", device = cairo_pdf)
+ggsave("../../../Figures/Figure_4/Figure_4.png", plot = combined_figure, width = 180, height = 172, units = "mm", dpi = 600, device = agg_png)
