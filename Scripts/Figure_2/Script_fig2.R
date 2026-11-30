@@ -20,7 +20,7 @@ showtext_opts(dpi = 600)
 # STEP 2. IMPORT AND CLEAN DATA
 # ------------------------------------------------------------------------------
 
-df_raw <- read_excel("Data/HFVs_summary.xlsx")
+df_raw <- read_excel("../../Data/Figure_2/HFVs_summary.xlsx")
 
 df_clean <- df_raw %>%
   filter(!is.na(Gene)) %>% # Exclude summary/empty rows
@@ -117,7 +117,7 @@ print(figure_2)
 # Export vector PDF (72 DPI device scaling) and high-resolution raster PNG (600 DPI)
 
 showtext_opts(dpi = 72)
-ggsave("Figure_2.pdf", plot = figure_2, width = 180, height = 72, units = "mm", device = cairo_pdf)
+ggsave("../../Figures/Figure_2/Figure_2.pdf", plot = figure_2, width = 180, height = 72, units = "mm", device = cairo_pdf)
 
 showtext_opts(dpi = 600)
-ggsave("Figure_2.png", plot = figure_2, width = 180, height = 72, units = "mm", dpi = 600, device = agg_png)
+ggsave("../../Figures/Figure_2/Figure_2.png", plot = figure_2, width = 180, height = 72, units = "mm", dpi = 600, device = agg_png)
